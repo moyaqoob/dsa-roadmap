@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSA Roadmap — OA Ready</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EF;
+    --cream-dark: #EDE9E2;
+    --cream-border: #DDD9D1;
+    --ink: #1A1815;
+    --ink-2: #4A4742;
+    --ink-3: #7A7673;
+    --ink-4: #A8A49F;
+    --green: #2E7D5E;
+    --green-light: #EBF4EF;
+    --amber: #B45309;
+    --red-soft: #C0392B;
+    --sidebar-w: 260px;
+  }
+
+  html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ── Login Overlay ── */
+  .login-overlay {
+    position: fixed; inset: 0;
+    background: var(--cream);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+  }
+  .login-overlay.hidden { display: none; }
+  .login-title { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+  .login-sub { font-size: 12px; color: var(--ink-3); margin-top: -12px; }
+  .pin-input {
+    font-family: 'Inter', sans-serif;
+    font-size: 28px; font-weight: 300;
+    letter-spacing: 0.3em;
+    text-align: center;
+    width: 180px; padding: 12px 16px;
+    border: 1px solid var(--cream-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .pin-input:focus { border-color: var(--ink); }
+  .pin-error { font-size: 12px; color: var(--red-soft); min-height: 16px; }
+  .pin-enter {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 8px 24px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--cream);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .pin-enter:hover { opacity: 0.8; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    padding: 56px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: fixed;
+    top: 0; left: 0;
+    border-right: 1px solid var(--cream-border);
+    background: var(--cream);
+  }
+
+  .sidebar-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .sidebar-tagline {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 3px; }
+  .stat-number {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; color: var(--ink-3); font-weight: 400; }
+
+  .sidebar-progress-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--cream-border);
+    border-radius: 1px;
+    margin: 4px 0 24px;
+    overflow: hidden;
+  }
+  .sidebar-progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 1px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .sidebar-note {
+    font-size: 11px;
+    color: var(--ink-4);
+    line-height: 1.6;
+    padding-top: 24px;
+    border-top: 1px solid var(--cream-border);
+    margin-top: auto;
+  }
+
+  .sidebar-lock {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--ink-4);
+    background: none;
+    border: 1px solid var(--cream-border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.15s;
+  }
+  .sidebar-lock:hover { border-color: var(--ink-3); color: var(--ink-3); }
+
+  /* ── Main ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 820px;
+    padding: 56px 60px 80px;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+    background: none;
+    border: none;
+    padding: 0 0 14px;
+    margin-right: 32px;
+    cursor: pointer;
+    position: relative;
+    letter-spacing: 0;
+    transition: color 0.15s;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+  .tab-btn.active { color: var(--ink); font-weight: 500; }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── Pattern Cards ── */
+  .pattern-group {
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .pattern-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    cursor: pointer;
+    gap: 16px;
+    transition: opacity 0.1s;
+    user-select: none;
+  }
+  .pattern-header:hover { opacity: 0.75; }
+
+  .pattern-num {
+    font-size: 11px;
+    color: var(--ink-4);
+    font-weight: 400;
+    min-width: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pattern-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .pattern-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .pattern-count {
+    font-size: 11px;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .mini-bar {
+    width: 48px;
+    height: 2px;
+    background: var(--cream-border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 1px;
+    transition: width 0.3s ease;
+  }
+
+  .chevron {
+    font-size: 10px;
+    color: var(--ink-4);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .pattern-group.open .chevron { transform: rotate(180deg); }
+
+  /* ── Problems ── */
+  .problems-list {
+    display: none;
+    padding-bottom: 16px;
+  }
+  .pattern-group.open .problems-list { display: block; }
+
+  .problem-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0 9px 36px;
+    border-radius: 4px;
+    transition: background 0.1s;
+  }
+  .problem-row:hover { background: var(--cream-dark); margin: 0 -8px; padding-left: 44px; }
+
+  .checkbox {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--cream-border);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    background: transparent;
+  }
+  .checkbox.checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checkbox.checked::after {
+    content: '';
+    width: 5px;
+    height: 3px;
+    border-left: 1.5px solid #fff;
+    border-bottom: 1.5px solid #fff;
+    transform: rotate(-45deg) translate(0px, -1px);
+    display: block;
+  }
+
+  .problem-link {
+    flex: 1;
+    font-size: 13px;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.1s;
+  }
+  .problem-link:hover { color: var(--ink); }
+  .problem-link.solved-link { color: var(--ink-4); text-decoration: line-through; }
+
+  .phase-tag {
+    font-size: 10px;
+    color: var(--ink-4);
+    background: var(--cream-dark);
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .diff {
+    font-size: 10px;
+    font-weight: 500;
+    min-width: 14px;
+    text-align: right;
+  }
+  .diff-E { color: var(--green); }
+  .diff-M { color: var(--amber); }
+  .diff-H { color: var(--red-soft); }
+
+  .note-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: var(--ink-4);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .note-btn:hover { border-color: var(--cream-border); color: var(--ink-3); }
+  .note-btn.has-note { color: var(--amber); border-color: var(--amber); }
+
+  /* ── Notes Panel ── */
+  .notes-panel {
+    display: none;
+    padding: 8px 0 8px 50px;
+  }
+  .notes-panel.open { display: block; }
+  .notes-textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    width: 100%;
+    max-width: 500px;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.5;
+  }
+  .notes-textarea:focus { border-color: var(--ink-3); }
+  .notes-textarea::placeholder { color: var(--ink-4); }
+
+  /* ── Filter bar ── */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .filter-chip {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--cream-border);
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+  .filter-chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .filter-chip.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* ── Resources Tab ── */
+  .resources-intro {
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 520px;
+  }
+
+  .resource-section { margin-bottom: 48px; }
+
+  .resource-section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .resource-list { display: flex; flex-direction: column; gap: 0; }
+
+  .resource-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cream-border);
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.1s;
+  }
+  .resource-item:first-child { border-top: none; }
+  .resource-item:hover { opacity: 0.7; }
+
+  .resource-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .resource-body { flex: 1; }
+  .resource-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .resource-desc {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+  .resource-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--cream-dark);
+    color: var(--ink-4);
+    align-self: flex-start;
+    margin-top: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── Method card ── */
+  .method-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .method-card {
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .method-card-num {
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--ink-4);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .method-card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .method-card-desc {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── Login Overlay ── -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-title">DSA Roadmap</div>
+  <div class="login-sub">Enter your PIN to continue</div>
+  <input type="password" class="pin-input" id="pin-input" maxlength="4" placeholder="····" autofocus />
+  <div class="pin-error" id="pin-error"></div>
+  <button class="pin-enter" id="pin-enter">Enter</button>
+</div>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="sidebar-name">DSA Roadmap</div>
+  <div class="sidebar-tagline">From zero to OA ready.<br/>30 patterns · 180 problems.</div>
+
+  <div class="sidebar-section-label">Progress</div>
+  <div class="sidebar-stats">
+    <div class="stat-item">
+      <div class="stat-number" id="sb-solved">0</div>
+      <div class="stat-label">problems solved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="sb-patterns">0<span style="font-size:14px;color:var(--ink-4)">/30</span></div>
+      <div class="stat-label">patterns complete</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="sb-pct">0<span style="font-size:14px;color:var(--ink-4)">%</span></div>
+      <div class="stat-label">of roadmap done</div>
+    </div>
+  </div>
+
+  <div class="sidebar-progress-bar">
+    <div class="sidebar-progress-fill" id="sb-bar"></div>
+  </div>
+
+  <div class="sidebar-note">
+    Do 3 patterns at a time.<br/>
+    Write one template from memory after each.<br/>
+    Space your repeats — 3–4 days between revisits.
+  </div>
+
+  <button class="sidebar-lock" id="lock-btn">Lock</button>
+</aside>
+
+<!-- ── Main ── -->
+<main class="main">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('roadmap', this)">Roadmap</button>
+    <button class="tab-btn" onclick="switchTab('resources', this)">Resources</button>
+  </div>
+
+  <!-- ── TAB: Roadmap ── -->
+  <div class="tab-pane active" id="tab-roadmap">
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-chip" onclick="setFilter('unsolved', this)">Unsolved</button>
+      <button class="filter-chip" onclick="setFilter('solved', this)">Solved</button>
+    </div>
+    <div id="patterns-container"></div>
+  </div>
+
+  <!-- ── TAB: Resources ── -->
+  <div class="tab-pane" id="tab-resources">
+
+    <p class="resources-intro">
+      Not every resource is worth your time. These are the ones that actually build intuition — the books, channels, and tools that engineers at top companies reference again and again.
+    </p>
+
+    <div class="method-cards">
+      <div class="method-card">
+        <div class="method-card-num">3</div>
+        <div class="method-card-title">patterns at a time</div>
+        <div class="method-card-desc">Not all 30. Focus compounds faster than breadth.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-num">2+2+2</div>
+        <div class="method-card-title">the phase split</div>
+        <div class="method-card-desc">Understand · Repeat · Stretch. Don't skip phases.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-num">1</div>
+        <div class="method-card-title">template per pattern</div>
+        <div class="method-card-desc">Write it from memory after every pattern. The act of writing is the learning.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-num">3–4</div>
+        <div class="method-card-title">days before revisit</div>
+        <div class="method-card-desc">Spaced repetition, not cramming. Pattern recognition lives in the gaps.</div>
+      </div>
+    </div>
+
+    <div class="resource-section">
+      <div class="resource-section-title">Video — Learn the patterns</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/@NeetCode" target="_blank">
+          <div class="resource-icon">▶</div>
+          <div class="resource-body">
+            <div class="resource-name">NeetCode</div>
+            <div class="resource-desc">The gold standard for pattern-based LeetCode prep. Every video explains the why, not just the how. Start here, full stop.</div>
+          </div>
+          <div class="resource-badge">YouTube · Free</div>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/@takeUforward" target="_blank">
+          <div class="resource-icon">▶</div>
+          <div class="resource-body">
+            <div class="resource-name">takeUforward (Striver)</div>
+            <div class="resource-desc">Exceptional depth on graphs, DP, and trees. Striver's A2Z sheet pairs perfectly with this roadmap.</div>
+          </div>
+          <div class="resource-badge">YouTube · Free</div>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/@BackToBackSWE" target="_blank">
+          <div class="resource-icon">▶</div>
+          <div class="resource-body">
+            <div class="resource-name">Back to Back SWE</div>
+            <div class="resource-desc">Unusually deep conceptual explanations. Watch when you want to understand a pattern at the first-principles level, not just solve a problem.</div>
+          </div>
+          <div class="resource-badge">YouTube · Free</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-section">
+      <div class="resource-section-title">Practice platforms</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://leetcode.com" target="_blank">
+          <div class="resource-icon">⌨</div>
+          <div class="resource-body">
+            <div class="resource-name">LeetCode</div>
+            <div class="resource-desc">The arena. All 180 problems on this roadmap live here. Premium is worth it for company-tagged problems when you're 3–4 weeks out from interviews.</div>
+          </div>
+          <div class="resource-badge">Free / Premium</div>
+        </a>
+        <a class="resource-item" href="https://neetcode.io/practice" target="_blank">
+          <div class="resource-icon">⌨</div>
+          <div class="resource-body">
+            <div class="resource-name">NeetCode Practice</div>
+            <div class="resource-desc">A cleaner UI for grinding the NeetCode 150, with built-in solutions and video links. Good companion to LeetCode.</div>
+          </div>
+          <div class="resource-badge">Free</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-section">
+      <div class="resource-section-title">Books — Worth owning</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.crackingthecodinginterview.com" target="_blank">
+          <div class="resource-icon">📖</div>
+          <div class="resource-body">
+            <div class="resource-name">Cracking the Coding Interview</div>
+            <div class="resource-desc">Gayle Laakmann McDowell. Still the best resource for understanding what interviewers actually look for — the behavioral and process sections are underrated.</div>
+          </div>
+          <div class="resource-badge">Book</div>
+        </a>
+        <a class="resource-item" href="https://www.algorithmdesign.net" target="_blank">
+          <div class="resource-icon">📖</div>
+          <div class="resource-body">
+            <div class="resource-name">The Algorithm Design Manual — Skiena</div>
+            <div class="resource-desc">Not an interview prep book — a thinking book. The "war stories" chapters show how algorithms are actually applied to real problems. Read after you're comfortable with patterns.</div>
+          </div>
+          <div class="resource-badge">Book</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-section">
+      <div class="resource-section-title">Spaced repetition &amp; tracking</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://ankiweb.net" target="_blank">
+          <div class="resource-icon">🗂</div>
+          <div class="resource-body">
+            <div class="resource-name">Anki</div>
+            <div class="resource-desc">Build flashcards for pattern recognition signals: "subarray + constraint → sliding window." The meta-question ("what in the problem pointed me here?") is the card.</div>
+          </div>
+          <div class="resource-badge">Free</div>
+        </a>
+        <a class="resource-item" href="https://www.notion.so" target="_blank">
+          <div class="resource-icon">📝</div>
+          <div class="resource-body">
+            <div class="resource-name">Notion (or any notes app)</div>
+            <div class="resource-desc">Keep a running log: date solved, how long it took, what you missed, and your reusable template. The log is more valuable than the problems themselves after 3 months.</div>
+          </div>
+          <div class="resource-badge">Free</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-section">
+      <div class="resource-section-title">When you're close to interviews</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://interviewing.io" target="_blank">
+          <div class="resource-icon">🎙</div>
+          <div class="resource-body">
+            <div class="resource-name">interviewing.io</div>
+            <div class="resource-desc">Anonymous mock interviews with real engineers. The gap between "I solved it alone" and "I can solve it while explaining" is enormous. Close that gap here.</div>
+          </div>
+          <div class="resource-badge">Paid</div>
+        </a>
+        <a class="resource-item" href="https://pramp.com" target="_blank">
+          <div class="resource-icon">🎙</div>
+          <div class="resource-body">
+            <div class="resource-name">Pramp</div>
+            <div class="resource-desc">Free peer-to-peer mock interviews. You give and receive — both sides of the table are valuable. The act of explaining forces you to actually understand.</div>
+          </div>
+          <div class="resource-badge">Free</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+const PIN = '7882';
+const STORAGE_KEY = 'dsa_v3';
+
+const PATTERNS = [
+  { id:1, name:"Sliding Window", problems:[
+    {n:3,t:"Longest Substring Without Repeating Characters",d:"M",ph:1},
+    {n:76,t:"Minimum Window Substring",d:"H",ph:1},
+    {n:209,t:"Minimum Size Subarray Sum",d:"M",ph:2},
+    {n:424,t:"Longest Repeating Character Replacement",d:"M",ph:2},
+    {n:567,t:"Permutation in String",d:"M",ph:3},
+    {n:904,t:"Fruit Into Baskets",d:"M",ph:3}
+  ]},
+  { id:2, name:"Two Pointers", problems:[
+    {n:11,t:"Container With Most Water",d:"M",ph:1},
+    {n:15,t:"3Sum",d:"M",ph:1},
+    {n:16,t:"3Sum Closest",d:"M",ph:2},
+    {n:18,t:"4Sum",d:"M",ph:2},
+    {n:42,t:"Trapping Rain Water",d:"H",ph:3},
+    {n:167,t:"Two Sum II - Input Array Is Sorted",d:"M",ph:3}
+  ]},
+  { id:3, name:"Fast/Slow Pointers (Linked List)", problems:[
+    {n:141,t:"Linked List Cycle",d:"E",ph:1},
+    {n:142,t:"Linked List Cycle II",d:"M",ph:1},
+    {n:19,t:"Remove Nth Node From End of List",d:"M",ph:2},
+    {n:876,t:"Middle of the Linked List",d:"E",ph:2},
+    {n:160,t:"Intersection of Two Linked Lists",d:"E",ph:3},
+    {n:234,t:"Palindrome Linked List",d:"E",ph:3}
+  ]},
+  { id:4, name:"Binary Search on Sorted Data", problems:[
+    {n:704,t:"Binary Search",d:"E",ph:1},
+    {n:35,t:"Search Insert Position",d:"E",ph:1},
+    {n:34,t:"Find First and Last Position of Element",d:"M",ph:2},
+    {n:33,t:"Search in Rotated Sorted Array",d:"M",ph:2},
+    {n:153,t:"Find Minimum in Rotated Sorted Array",d:"M",ph:3},
+    {n:162,t:"Find Peak Element",d:"M",ph:3}
+  ]},
+  { id:5, name:"Binary Search on Answer", problems:[
+    {n:875,t:"Koko Eating Bananas",d:"M",ph:1},
+    {n:1011,t:"Capacity To Ship Packages Within D Days",d:"M",ph:1},
+    {n:410,t:"Split Array Largest Sum",d:"H",ph:2},
+    {n:774,t:"Minimize Max Distance to Gas Station",d:"H",ph:2},
+    {n:1283,t:"Find the Smallest Divisor Given a Threshold",d:"M",ph:3},
+    {n:1482,t:"Minimum Number of Days to Make m Bouquets",d:"M",ph:3}
+  ]},
+  { id:6, name:"Hashing / Frequency Maps", problems:[
+    {n:1,t:"Two Sum",d:"E",ph:1},
+    {n:49,t:"Group Anagrams",d:"M",ph:1},
+    {n:128,t:"Longest Consecutive Sequence",d:"M",ph:2},
+    {n:217,t:"Contains Duplicate",d:"E",ph:2},
+    {n:242,t:"Valid Anagram",d:"E",ph:3},
+    {n:347,t:"Top K Frequent Elements",d:"M",ph:3}
+  ]},
+  { id:7, name:"Prefix Sum / Running Sum", problems:[
+    {n:303,t:"Range Sum Query - Immutable",d:"E",ph:1},
+    {n:560,t:"Subarray Sum Equals K",d:"M",ph:1},
+    {n:724,t:"Find Pivot Index",d:"E",ph:2},
+    {n:930,t:"Binary Subarrays With Sum",d:"M",ph:2},
+    {n:974,t:"Subarray Sums Divisible by K",d:"M",ph:3},
+    {n:523,t:"Continuous Subarray Sum",d:"M",ph:3}
+  ]},
+  { id:8, name:"Difference Array / Range Updates", problems:[
+    {n:370,t:"Range Addition",d:"M",ph:1},
+    {n:1094,t:"Car Pooling",d:"M",ph:1},
+    {n:1109,t:"Corporate Flight Bookings",d:"M",ph:2},
+    {n:1893,t:"Check if All the Integers in a Range Are Covered",d:"E",ph:2},
+    {n:1943,t:"Describe the Painting",d:"M",ph:3},
+    {n:2381,t:"Shifting Letters II",d:"M",ph:3}
+  ]},
+  { id:9, name:"Monotonic Stack", problems:[
+    {n:739,t:"Daily Temperatures",d:"M",ph:1},
+    {n:496,t:"Next Greater Element I",d:"E",ph:1},
+    {n:503,t:"Next Greater Element II",d:"M",ph:2},
+    {n:84,t:"Largest Rectangle in Histogram",d:"H",ph:2},
+    {n:85,t:"Maximal Rectangle",d:"H",ph:3},
+    {n:901,t:"Online Stock Span",d:"M",ph:3}
+  ]},
+  { id:10, name:"Monotonic Queue / Deque", problems:[
+    {n:239,t:"Sliding Window Maximum",d:"H",ph:1},
+    {n:862,t:"Shortest Subarray with Sum at Least K",d:"H",ph:1},
+    {n:1425,t:"Constrained Subsequence Sum",d:"H",ph:2},
+    {n:1438,t:"Longest Continuous Subarray With Absolute Diff ≤ Limit",d:"M",ph:2},
+    {n:1499,t:"Max Value of Equation",d:"H",ph:3},
+    {n:1696,t:"Jump Game VI",d:"M",ph:3}
+  ]},
+  { id:11, name:"Heap / Top K", problems:[
+    {n:215,t:"Kth Largest Element in an Array",d:"M",ph:1},
+    {n:347,t:"Top K Frequent Elements",d:"M",ph:1},
+    {n:692,t:"Top K Frequent Words",d:"M",ph:2},
+    {n:703,t:"Kth Largest Element in a Stream",d:"E",ph:2},
+    {n:973,t:"K Closest Points to Origin",d:"M",ph:3},
+    {n:1046,t:"Last Stone Weight",d:"E",ph:3}
+  ]},
+  { id:12, name:"Intervals", problems:[
+    {n:56,t:"Merge Intervals",d:"M",ph:1},
+    {n:57,t:"Insert Interval",d:"M",ph:1},
+    {n:252,t:"Meeting Rooms",d:"E",ph:2},
+    {n:253,t:"Meeting Rooms II",d:"M",ph:2},
+    {n:435,t:"Non-overlapping Intervals",d:"M",ph:3},
+    {n:452,t:"Minimum Number of Arrows to Burst Balloons",d:"M",ph:3}
+  ]},
+  { id:13, name:"Greedy Scheduling / Sorting", problems:[
+    {n:45,t:"Jump Game II",d:"M",ph:1},
+    {n:55,t:"Jump Game",d:"M",ph:1},
+    {n:406,t:"Queue Reconstruction by Height",d:"M",ph:2},
+    {n:621,t:"Task Scheduler",d:"M",ph:2},
+    {n:763,t:"Partition Labels",d:"M",ph:3},
+    {n:134,t:"Gas Station",d:"M",ph:3}
+  ]},
+  { id:14, name:"Linked List Manipulation", problems:[
+    {n:21,t:"Merge Two Sorted Lists",d:"E",ph:1},
+    {n:23,t:"Merge k Sorted Lists",d:"H",ph:1},
+    {n:24,t:"Swap Nodes in Pairs",d:"M",ph:2},
+    {n:25,t:"Reverse Nodes in k-Group",d:"H",ph:2},
+    {n:92,t:"Reverse Linked List II",d:"M",ph:3},
+    {n:138,t:"Copy List with Random Pointer",d:"M",ph:3}
+  ]},
+  { id:15, name:"Tree DFS", problems:[
+    {n:104,t:"Maximum Depth of Binary Tree",d:"E",ph:1},
+    {n:112,t:"Path Sum",d:"E",ph:1},
+    {n:113,t:"Path Sum II",d:"M",ph:2},
+    {n:543,t:"Diameter of Binary Tree",d:"E",ph:2},
+    {n:124,t:"Binary Tree Maximum Path Sum",d:"H",ph:3},
+    {n:226,t:"Invert Binary Tree",d:"E",ph:3}
+  ]},
+  { id:16, name:"Tree BFS / Level Order", problems:[
+    {n:102,t:"Binary Tree Level Order Traversal",d:"M",ph:1},
+    {n:103,t:"Binary Tree Zigzag Level Order Traversal",d:"M",ph:1},
+    {n:199,t:"Binary Tree Right Side View",d:"M",ph:2},
+    {n:515,t:"Find Largest Value in Each Tree Row",d:"M",ph:2},
+    {n:637,t:"Average of Levels in Binary Tree",d:"E",ph:3},
+    {n:116,t:"Populating Next Right Pointers in Each Node",d:"M",ph:3}
+  ]},
+  { id:17, name:"BST Problems", problems:[
+    {n:700,t:"Search in a Binary Search Tree",d:"E",ph:1},
+    {n:98,t:"Validate Binary Search Tree",d:"M",ph:1},
+    {n:235,t:"Lowest Common Ancestor of a BST",d:"M",ph:2},
+    {n:230,t:"Kth Smallest Element in a BST",d:"M",ph:2},
+    {n:450,t:"Delete Node in a BST",d:"M",ph:3},
+    {n:99,t:"Recover Binary Search Tree",d:"M",ph:3}
+  ]},
+  { id:18, name:"Backtracking Basics", problems:[
+    {n:46,t:"Permutations",d:"M",ph:1},
+    {n:47,t:"Permutations II",d:"M",ph:1},
+    {n:77,t:"Combinations",d:"M",ph:2},
+    {n:78,t:"Subsets",d:"M",ph:2},
+    {n:90,t:"Subsets II",d:"M",ph:3},
+    {n:39,t:"Combination Sum",d:"M",ph:3}
+  ]},
+  { id:19, name:"Backtracking with Constraints", problems:[
+    {n:40,t:"Combination Sum II",d:"M",ph:1},
+    {n:17,t:"Letter Combinations of a Phone Number",d:"M",ph:1},
+    {n:79,t:"Word Search",d:"M",ph:2},
+    {n:131,t:"Palindrome Partitioning",d:"M",ph:2},
+    {n:51,t:"N-Queens",d:"H",ph:3},
+    {n:52,t:"N-Queens II",d:"H",ph:3}
+  ]},
+  { id:20, name:"Graph BFS / DFS", problems:[
+    {n:200,t:"Number of Islands",d:"M",ph:1},
+    {n:695,t:"Max Area of Island",d:"M",ph:1},
+    {n:733,t:"Flood Fill",d:"E",ph:2},
+    {n:994,t:"Rotting Oranges",d:"M",ph:2},
+    {n:1091,t:"Shortest Path in Binary Matrix",d:"M",ph:3},
+    {n:1254,t:"Number of Closed Islands",d:"M",ph:3}
+  ]},
+  { id:21, name:"Topological Sort / DAG", problems:[
+    {n:207,t:"Course Schedule",d:"M",ph:1},
+    {n:210,t:"Course Schedule II",d:"M",ph:1},
+    {n:802,t:"Find Eventual Safe States",d:"M",ph:2},
+    {n:1462,t:"Course Schedule IV",d:"M",ph:2},
+    {n:1203,t:"Sort Items by Groups Respecting Dependencies",d:"H",ph:3},
+    {n:2115,t:"Find All Possible Recipes from Given Supplies",d:"M",ph:3}
+  ]},
+  { id:22, name:"Union Find / DSU", problems:[
+    {n:547,t:"Number of Provinces",d:"M",ph:1},
+    {n:684,t:"Redundant Connection",d:"M",ph:1},
+    {n:1319,t:"Number of Operations to Make Network Connected",d:"M",ph:2},
+    {n:1579,t:"Remove Max Number of Edges to Keep Graph Fully Traversable",d:"H",ph:2},
+    {n:990,t:"Satisfiability of Equality Equations",d:"M",ph:3},
+    {n:1202,t:"Smallest String With Swaps",d:"M",ph:3}
+  ]},
+  { id:23, name:"Shortest Path", problems:[
+    {n:743,t:"Network Delay Time",d:"M",ph:1},
+    {n:787,t:"Cheapest Flights Within K Stops",d:"M",ph:1},
+    {n:1514,t:"Path with Maximum Probability",d:"M",ph:2},
+    {n:1631,t:"Path With Minimum Effort",d:"M",ph:2},
+    {n:1334,t:"Find the City With the Smallest Number of Neighbors",d:"M",ph:3},
+    {n:1976,t:"Number of Ways to Arrive at Destination",d:"M",ph:3}
+  ]},
+  { id:24, name:"MST / Graph Greedy", problems:[
+    {n:1584,t:"Min Cost to Connect All Points",d:"M",ph:1},
+    {n:1135,t:"Connecting Cities With Minimum Cost",d:"M",ph:1},
+    {n:1168,t:"Optimize Water Distribution in a Village",d:"H",ph:2},
+    {n:1489,t:"Find Critical and Pseudo-Critical Edges in MST",d:"H",ph:2},
+    {n:778,t:"Swim in Rising Water",d:"H",ph:3},
+    {n:1102,t:"Path With Maximum Minimum Value",d:"M",ph:3}
+  ]},
+  { id:25, name:"Trie", problems:[
+    {n:208,t:"Implement Trie (Prefix Tree)",d:"M",ph:1},
+    {n:211,t:"Design Add and Search Words Data Structure",d:"M",ph:1},
+    {n:212,t:"Word Search II",d:"H",ph:2},
+    {n:648,t:"Replace Words",d:"M",ph:2},
+    {n:677,t:"Map Sum Pairs",d:"M",ph:3},
+    {n:1268,t:"Search Suggestions System",d:"M",ph:3}
+  ]},
+  { id:26, name:"Bit Manipulation", problems:[
+    {n:136,t:"Single Number",d:"E",ph:1},
+    {n:191,t:"Number of 1 Bits",d:"E",ph:1},
+    {n:268,t:"Missing Number",d:"E",ph:2},
+    {n:338,t:"Counting Bits",d:"E",ph:2},
+    {n:137,t:"Single Number II",d:"M",ph:3},
+    {n:190,t:"Reverse Bits",d:"E",ph:3}
+  ]},
+  { id:27, name:"1D DP Basics", problems:[
+    {n:70,t:"Climbing Stairs",d:"E",ph:1},
+    {n:198,t:"House Robber",d:"M",ph:1},
+    {n:213,t:"House Robber II",d:"M",ph:2},
+    {n:322,t:"Coin Change",d:"M",ph:2},
+    {n:279,t:"Perfect Squares",d:"M",ph:3},
+    {n:300,t:"Longest Increasing Subsequence",d:"M",ph:3}
+  ]},
+  { id:28, name:"Knapsack / Subset DP", problems:[
+    {n:416,t:"Partition Equal Subset Sum",d:"M",ph:1},
+    {n:494,t:"Target Sum",d:"M",ph:1},
+    {n:518,t:"Coin Change II",d:"M",ph:2},
+    {n:474,t:"Ones and Zeroes",d:"M",ph:2},
+    {n:1049,t:"Last Stone Weight II",d:"M",ph:3},
+    {n:879,t:"Profitable Schemes",d:"H",ph:3}
+  ]},
+  { id:29, name:"Grid DP", problems:[
+    {n:62,t:"Unique Paths",d:"M",ph:1},
+    {n:63,t:"Unique Paths II",d:"M",ph:2},
+    {n:64,t:"Minimum Path Sum",d:"M",ph:2},
+    {n:221,t:"Maximal Square",d:"M",ph:2},
+    {n:931,t:"Minimum Falling Path Sum",d:"M",ph:3},
+    {n:120,t:"Triangle",d:"M",ph:3}
+  ]},
+  { id:30, name:"String DP / Sequence DP", problems:[
+    {n:1143,t:"Longest Common Subsequence",d:"M",ph:1},
+    {n:72,t:"Edit Distance",d:"M",ph:1},
+    {n:115,t:"Distinct Subsequences",d:"H",ph:2},
+    {n:583,t:"Delete Operation for Two Strings",d:"M",ph:2},
+    {n:97,t:"Interleaving String",d:"M",ph:3},
+    {n:1312,t:"Minimum Insertion Steps to Make a String Palindrome",d:"M",ph:3}
+  ]}
+];
+
+const PHASE = {1:'Understand', 2:'Repeat', 3:'Stretch'};
+
+let state = { solved: [], notes: {}, openIds: [] };
+let activeFilter = 'all';
+let openNoteProblem = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.solved = parsed.solved || [];
+      state.notes = parsed.notes || {};
+      state.openIds = parsed.openIds || [];
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      solved: state.solved,
+      notes: state.notes,
+      openIds: state.openIds
+    }));
+  } catch(e) {}
+}
+
+function isSolved(n) { return state.solved.includes(n); }
+
+function toggleSolved(n) {
+  const idx = state.solved.indexOf(n);
+  if (idx === -1) state.solved.push(n); else state.solved.splice(idx, 1);
+  saveState();
+  updateSidebar();
+  render();
+}
+
+function getNote(n) { return state.notes[String(n)] || ''; }
+
+function setNote(n, text) {
+  state.notes[String(n)] = text;
+  saveState();
+  updateNoteIndicator(n);
+}
+
+function updateNoteIndicator(n) {
+  const btn = document.querySelector(`.note-btn[data-n="${n}"]`);
+  if (btn) {
+    const has = getNote(n).trim().length > 0;
+    btn.classList.toggle('has-note', has);
+    btn.textContent = has ? '✎ notes' : '+ note';
+  }
+}
+
+function slugify(t) {
+  return t.toLowerCase().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').trim();
+}
+
+function updateSidebar() {
+  const s = state.solved.length;
+  document.getElementById('sb-solved').childNodes[0].textContent = s;
+  document.getElementById('sb-pct').childNodes[0].textContent = Math.round(s/180*100);
+  document.getElementById('sb-bar').style.width = (s/180*100) + '%';
+  let done = 0;
+  PATTERNS.forEach(p => { if (p.problems.every(pr => isSolved(pr.n))) done++; });
+  document.getElementById('sb-patterns').childNodes[0].textContent = done;
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function toggleNotePanel(n) {
+  const panel = document.querySelector(`.notes-panel[data-n="${n}"]`);
+  if (!panel) return;
+  if (openNoteProblem === n) {
+    panel.classList.remove('open');
+    openNoteProblem = null;
+  } else {
+    document.querySelectorAll('.notes-panel.open').forEach(p => p.classList.remove('open'));
+    panel.classList.add('open');
+    openNoteProblem = n;
+    panel.querySelector('.notes-textarea').focus();
+  }
+}
+
+function render() {
+  const c = document.getElementById('patterns-container');
+  c.innerHTML = '';
+
+  PATTERNS.forEach(p => {
+    let probs = p.problems;
+    if (activeFilter === 'solved') probs = probs.filter(x => isSolved(x.n));
+    if (activeFilter === 'unsolved') probs = probs.filter(x => !isSolved(x.n));
+
+    const done = p.problems.filter(x => isSolved(x.n)).length;
+    const pct = Math.round(done / p.problems.length * 100);
+    const isOpen = state.openIds.includes(p.id);
+
+    const group = document.createElement('div');
+    group.className = 'pattern-group' + (isOpen ? ' open' : '');
+
+    const hdr = document.createElement('div');
+    hdr.className = 'pattern-header';
+    hdr.innerHTML = `
+      <span class="pattern-num">${String(p.id).padStart(2,'0')}</span>
+      <span class="pattern-title">${p.name}</span>
+      <div class="pattern-meta">
+        <span class="pattern-count">${done}/${p.problems.length}</span>
+        <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+        <span class="chevron">▾</span>
+      </div>
+    `;
+    hdr.addEventListener('click', () => {
+      const idx = state.openIds.indexOf(p.id);
+      if (idx === -1) state.openIds.push(p.id); else state.openIds.splice(idx, 1);
+      saveState();
+      render();
+    });
+
+    const list = document.createElement('div');
+    list.className = 'problems-list';
+
+    if (probs.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding: 10px 0 10px 36px; font-size: 12px; color: var(--ink-4);';
+      empty.textContent = activeFilter === 'solved' ? 'None solved yet.' : 'All done!';
+      list.appendChild(empty);
+    } else {
+      probs.forEach(pr => {
+        const solved = isSolved(pr.n);
+        const hasNote = getNote(pr.n).trim().length > 0;
+
+        const row = document.createElement('div');
+        row.className = 'problem-row';
+        row.innerHTML = `
+          <div class="checkbox ${solved ? 'checked' : ''}" data-n="${pr.n}"></div>
+          <a class="problem-link ${solved ? 'solved-link' : ''}"
+             href="https://leetcode.com/problems/${slugify(pr.t)}/"
+             target="_blank">${pr.n}. ${pr.t}</a>
+          <span class="phase-tag">${PHASE[pr.ph]}</span>
+          <span class="diff diff-${pr.d}">${pr.d}</span>
+          <button class="note-btn ${hasNote ? 'has-note' : ''}" data-n="${pr.n}">${hasNote ? '✎ notes' : '+ note'}</button>
+        `;
+
+        row.querySelector('.checkbox').addEventListener('click', e => {
+          e.stopPropagation();
+          toggleSolved(pr.n);
+        });
+
+        row.querySelector('.note-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          toggleNotePanel(pr.n);
+        });
+
+        list.appendChild(row);
+
+        const notePanel = document.createElement('div');
+        notePanel.className = 'notes-panel' + (openNoteProblem === pr.n ? ' open' : '');
+        notePanel.dataset.n = pr.n;
+        notePanel.innerHTML = `<textarea class="notes-textarea" placeholder="Add notes for ${pr.n}. ${pr.t}...">${getNote(pr.n)}</textarea>`;
+
+        const textarea = notePanel.querySelector('.notes-textarea');
+        let debounce;
+        textarea.addEventListener('input', () => {
+          clearTimeout(debounce);
+          debounce = setTimeout(() => setNote(pr.n, textarea.value), 300);
+        });
+
+        list.appendChild(notePanel);
+      });
+    }
+
+    group.appendChild(hdr);
+    group.appendChild(list);
+    c.appendChild(group);
+  });
+}
+
+// ── Auth ──
+function initAuth() {
+  const overlay = document.getElementById('login-overlay');
+  const input = document.getElementById('pin-input');
+  const error = document.getElementById('pin-error');
+  const enterBtn = document.getElementById('pin-enter');
+  const lockBtn = document.getElementById('lock-btn');
+
+  function attemptUnlock() {
+    if (input.value === PIN) {
+      overlay.classList.add('hidden');
+      input.value = '';
+      error.textContent = '';
+    } else {
+      error.textContent = 'Wrong PIN. Try again.';
+      input.value = '';
+      input.focus();
+    }
+  }
+
+  enterBtn.addEventListener('click', attemptUnlock);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') attemptUnlock(); });
+
+  lockBtn.addEventListener('click', () => {
+    overlay.classList.remove('hidden');
+    input.value = '';
+    input.focus();
+  });
+}
+
+// ── Init ──
+loadState();
+updateSidebar();
+render();
+initAuth();
+</script>
+</body>
+</html>
